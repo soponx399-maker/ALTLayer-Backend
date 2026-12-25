@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>ALT Mining App</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/web3@1.10.4/dist/web3.min.js"></script>
@@ -18,21 +18,23 @@
     color: #ffffff;
     display: flex;
     flex-direction: column;
-    min-height: 100vh;
-    padding-bottom: 70px;
-    position: relative;
+    height: 100dvh;
+    width: 100%;
+    position: fixed;
+    inset: 0;
     user-select: none;
-    overflow-x: hidden;
+    overflow: hidden;
     overscroll-behavior: none;
+    touch-action: none;
   }
   body::before {
     content: "";
     position: fixed;
     inset: 0;
     width: 100vw;
-    height: 100vh;
+    height: 100dvh;
     background-color: #120129;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1080 1920' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3CradialGradient id='bgGlow' cx='52%25' cy='46%25' r='65%25'%3E%3Cstop offset='0%25' stop-color='%236c06d8'/%3E%3Cstop offset='48%25' stop-color='%232f0469'/%3E%3Cstop offset='100%25' stop-color='%23110126'/%3E%3C/radialGradient%3E%3ClinearGradient id='topWave1' x1='0%25' y1='0%25' x2='100%25' y2='60%25'%3E%3Cstop offset='0%25' stop-color='%23a81cff' stop-opacity='0.78'/%3E%3Cstop offset='65%25' stop-color='%235908b8' stop-opacity='0.45'/%3E%3Cstop offset='100%25' stop-color='%2323034e' stop-opacity='0.15'/%3E%3C/linearGradient%3E%3ClinearGradient id='topWave2' x1='0%25' y1='10%25' x2='90%25' y2='75%25'%3E%3Cstop offset='0%25' stop-color='%237b0ee0' stop-opacity='0.65'/%3E%3Cstop offset='70%25' stop-color='%233d0585' stop-opacity='0.35'/%3E%3Cstop offset='100%25' stop-color='%23180238' stop-opacity='0.05'/%3E%3C/linearGradient%3E%3ClinearGradient id='botWave1' x1='15%25' y1='100%25' x2='100%25' y2='45%25'%3E%3Cstop offset='0%25' stop-color='%23b517ff' stop-opacity='0.82'/%3E%3Cstop offset='55%25' stop-color='%236609cf' stop-opacity='0.45'/%3E%3Cstop offset='100%25' stop-color='%2324034f' stop-opacity='0.08'/%3E%3C/linearGradient%3E%3ClinearGradient id='botWave2' x1='35%25' y1='100%25' x2='100%25' y2='65%25'%3E%3Cstop offset='0%25' stop-color='%23c738ff' stop-opacity='0.88'/%3E%3Cstop offset='65%25' stop-color='%237a10eb' stop-opacity='0.48'/%3E%3Cstop offset='100%25' stop-color='%23290459' stop-opacity='0.1'/%3E%3C/linearGradient%3E%3ClinearGradient id='neonRim' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23f5d0fe' stop-opacity='0.95'/%3E%3Cstop offset='50%25' stop-color='%23e879f9' stop-opacity='0.85'/%3E%3Cstop offset='100%25' stop-color='%23a855f7' stop-opacity='0.2'/%3E%3C/linearGradient%3E%3Cfilter id='starGlow' x='-150%25' y='-150%25' width='400%25' height='400%25'%3E%3CfeGaussianBlur stdDeviation='6' result='blur'/%3E%3CfeMerge%3E%3CfeMergeNode in='blur'/%3E%3CfeMergeNode in='SourceGraphic'/%3E%3C/feMerge%3E%3C/filter%3E%3C/defs%3E%3Crect width='100%25' height='100%25' fill='url(%23bgGlow)'/%3E%3Cpath d='M0,0 L560,0 C450,240 260,360 0,560 Z' fill='url(%23topWave1)'/%3E%3Cpath d='M0,180 C240,140 390,35 510,0 L560,0 C420,250 230,390 0,620 Z' fill='url(%23topWave2)'/%3E%3Cpath d='M0,555 C235,380 415,235 552,0' fill='none' stroke='url(%23neonRim)' stroke-width='6' opacity='0.85'/%3E%3Cpath d='M0,815 C195,620 355,410 475,140' fill='none' stroke='%23d946ef' stroke-width='4' opacity='0.55'/%3E%3Cpath d='M180,1920 C420,1620 740,1360 1080,1030 L1080,1920 Z' fill='url(%23botWave1)'/%3E%3Cpath d='M520,1920 C710,1680 905,1520 1080,1345 L1080,1920 Z' fill='url(%23botWave2)'/%3E%3Cpath d='M175,1920 C410,1610 730,1345 1080,1010' fill='none' stroke='url(%23neonRim)' stroke-width='6' opacity='0.9'/%3E%3Cpath d='M515,1920 C705,1670 900,1505 1080,1330' fill='none' stroke='url(%23neonRim)' stroke-width='7' opacity='0.95'/%3E%3Cg filter='url(%23starGlow)' fill='%23ffffff'%3E%3Cpath d='M895,125 L903,152 L930,160 L903,168 L895,195 L887,168 L860,160 L887,152 Z'/%3E%3Cpath d='M985,330 L990,348 L1008,353 L990,358 L985,376 L980,358 L962,353 L980,348 Z'/%3E%3Cpath d='M1025,215 L1029,227 L1041,231 L1029,235 L1025,247 L1021,235 L1009,231 L1021,227 Z'/%3E%3Cpath d='M145,1180 L153,1206 L179,1214 L153,1222 L145,1248 L137,1222 L111,1214 L137,1206 Z'/%3E%3Cpath d='M180,1545 L189,1574 L218,1583 L189,1592 L180,1621 L171,1592 L142,1583 L171,1574 Z'/%3E%3Cpath d='M295,1630 L301,1648 L319,1654 L301,1660 L295,1678 L289,1660 L271,1654 L289,1648 Z'/%3E%3Cpath d='M82,1655 L87,1670 L102,1675 L87,1680 L82,1695 L77,1680 L62,1675 L77,1670 Z'/%3E%3Cpath d='M165,1750 L169,1762 L181,1766 L169,1770 L165,1782 L161,1770 L149,1766 L161,1762 Z'/%3E%3C/g%3E%3Cg fill='%23f5d0fe' opacity='0.8'%3E%3Ccircle cx='780' cy='180' r='5'/%3E%3Ccircle cx='835' cy='275' r='3'/%3E%3Ccircle cx='940' cy='255' r='4'/%3E%3Ccircle cx='1035' cy='385' r='4'/%3E%3Ccircle cx='955' cy='460' r='3'/%3E%3Ccircle cx='120' cy='620' r='4'/%3E%3Ccircle cx='85' cy='730' r='3'/%3E%3Ccircle cx='235' cy='1110' r='5'/%3E%3Ccircle cx='75' cy='1350' r='4'/%3E%3Ccircle cx='285' cy='1465' r='5'/%3E%3Ccircle cx='95' cy='1495' r='3'/%3E%3Ccircle cx='235' cy='1710' r='3'/%3E%3C/g%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1080 1920' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3CradialGradient id='bgGlow' cx='52%25' cy='46%25' r='65%25'%3E%3Cstop offset='0%25' stop-color='%236c06d8'/%3E%3Cstop offset='48%25' stop-color='%232f0469'/%3E%3Cstop offset='100%25' stop-color='%23110126'/%3E%3C/radialGradient%3E%3ClinearGradient id='topWave1' x1='0%25' y1='0%25' x2='100%25' y2='60%25'%3E%3Cstop offset='0%25' stop-color='%23a81cff' stop-opacity='0.78'/%3E%3Cstop offset='65%25' stop-color='%235908b8' stop-opacity='0.45'/%3E%3Cstop offset='100%25' stop-color='%2323034e' stop-opacity='0.15'/%3E%3C/linearGradient%3E%3ClinearGradient id='topWave2' x1='0%25' y1='10%25' x2='90%25' y2='75%25'%3E%3Cstop offset='0%25' stop-color='%237b0ee0' stop-opacity='0.65'/%3E%3Cstop offset='70%25' stop-color='%233d0585' stop-opacity='0.35'/%3E%3Cstop offset='100%25' stop-color='%23180238' stop-opacity='0.05'/%3E%3C/linearGradient%3E%3ClinearGradient id='botWave1' x1='15%25' y1='100%25' x2='100%25' y2='45%25'%3E%3Cstop offset='0%25' stop-color='%23b517ff' stop-opacity='0.82'/%3E%3Cstop offset='55%25' stop-color='%236609cf' stop-opacity='0.45'/%3E%3Cstop offset='100%25' stop-color='%2324034f' stop-opacity='0.08'/%3E%3C/linearGradient%3E%3ClinearGradient id='botWave2' x1='35%25' y1='100%25' x2='100%25' y2='65%25'%3E%3Cstop offset='0%25' stop-color='%23c738ff' stop-opacity='0.88'/%3E%3Cstop offset='65%25' stop-color='%237a10eb' stop-opacity='0.48'/%3E%3Cstop offset='100%25' stop-color='%23290459' stop-opacity='0.1'/%3E%3C/linearGradient%3E%3ClinearGradient id='neonRim' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23f5d0fe' stop-opacity='0.95'/%3E%3Cstop offset='50%25' stop-color='%23e879f9' stop-opacity='0.85'/%3E%3Cstop offset='100%25' stop-color='%23a855f7' stop-opacity='0.2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100%25' height='100%25' fill='url(%23bgGlow)'/%3E%3Cpath d='M0,0 L560,0 C450,240 260,360 0,560 Z' fill='url(%23topWave1)'/%3E%3Cpath d='M0,180 C240,140 390,35 510,0 L560,0 C420,250 230,390 0,620 Z' fill='url(%23topWave2)'/%3E%3Cpath d='M0,555 C235,380 415,235 552,0' fill='none' stroke='url(%23neonRim)' stroke-width='6' opacity='0.85'/%3E%3Cpath d='M0,815 C195,620 355,410 475,140' fill='none' stroke='%23d946ef' stroke-width='4' opacity='0.55'/%3E%3Cpath d='M180,1920 C420,1620 740,1360 1080,1030 L1080,1920 Z' fill='url(%23botWave1)'/%3E%3Cpath d='M520,1920 C710,1680 905,1520 1080,1345 L1080,1920 Z' fill='url(%23botWave2)'/%3E%3Cpath d='M175,1920 C410,1610 730,1345 1080,1010' fill='none' stroke='url(%23neonRim)' stroke-width='6' opacity='0.9'/%3E%3Cpath d='M515,1920 C705,1670 900,1505 1080,1330' fill='none' stroke='url(%23neonRim)' stroke-width='7' opacity='0.95'/%3E%3C/svg%3E");
     background-size: cover;
     background-position: center center;
     background-repeat: no-repeat;
@@ -41,50 +43,169 @@
   }
   .page {
     display: none;
-    flex: 1;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    padding: 20px;
+    justify-content: flex-start;
+    padding: 16px 18px 84px;
     text-align: center;
     background: transparent;
     color: #ffffff;
     width: 100%;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
   }
   .page.active {
     display: flex;
   }
   #mining.active {
-    justify-content: flex-start;
-    padding-top: 14px;
+    padding-top: 12px;
   }
-  #refer.active, #tasks.active, #wallet.active, #withdrawPage.active, #sendPage.active, #receivePage.active, #txDetailPage.active, #txHistoryPage.active, #win.active, #connectPage.active, #depositPage.active, #notificationsPage.active {
-    justify-content: flex-start;
-    padding-top: 20px;
+
+  /* Compact toast like copy feedback */
+  .claim-toast {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-10px);
+    background: rgba(26, 4, 58, 0.96);
+    border: 1px solid #86efac;
+    color: #86efac;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 800;
+    z-index: 3000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+  .claim-toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Clean flat Withdraw UI */
+  .wd-clean-wrap {
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    text-align: left;
+  }
+  .wd-field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(216, 132, 255, 0.24);
+  }
+  .wd-label {
+    font-size: 12px;
+    color: #f3d8ff;
+    font-weight: 700;
+  }
+  .wd-select {
+    width: 100%;
+    background: rgba(20, 2, 48, 0.88);
+    border: 1px solid rgba(216, 132, 255, 0.45);
+    border-radius: 10px;
+    padding: 12px 14px;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    outline: none;
+    cursor: pointer;
+  }
+  .wd-select:focus {
+    border-color: #fde047;
+  }
+  .wd-addr-locked {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: #fde047;
+    font-family: monospace;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 4px 0;
+    outline: none;
+    cursor: default;
+    user-select: all;
+  }
+  .wd-amount-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .wd-amount-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 800;
+    outline: none;
+    padding: 2px 0;
+  }
+  .wd-asset-tag {
+    font-size: 14px;
+    font-weight: 900;
+    color: #fde047;
+  }
+  .wd-meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    padding: 4px 0;
+  }
+  .wd-meta-label {
+    color: #f3d8ff;
+    font-weight: 600;
+  }
+  .wd-meta-val {
+    color: #ffffff;
+    font-weight: 800;
+  }
+  .wd-meta-val.limit {
+    color: #fde047;
+  }
+  .wd-empty-note {
+    font-size: 13px;
+    color: #fda4af;
+    padding: 6px 0;
   }
 
   .ref-flat-wrap {
     width: 100%;
     max-width: 420px;
-    margin-top: 10px;
+    margin-top: 8px;
     text-align: left;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
   }
   .ref-rate-banner {
     font-size: 16px;
     font-weight: 900;
     color: #fde047;
     text-align: center;
-    padding: 6px 0;
+    padding: 4px 0;
   }
   .ref-meta-line {
     display: flex;
     justify-content: space-between;
     font-size: 13px;
     color: #f3d8ff;
-    padding: 4px 0;
+    padding: 2px 0;
   }
   .ref-plain-link {
     font-family: monospace;
@@ -100,6 +221,18 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
+  }
+  .ref-copy-toast {
+    min-height: 20px;
+    font-size: 13px;
+    font-weight: 800;
+    color: #86efac;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  .ref-copy-toast.show {
+    opacity: 1;
   }
   .ref-flat-stats {
     display: flex;
@@ -125,7 +258,7 @@
     color: #fde047;
   }
   .ref-list-heading {
-    margin-top: 4px;
+    margin-top: 2px;
     font-size: 13px;
     font-weight: 800;
     color: #ffffff;
@@ -137,8 +270,9 @@
     display: flex;
     flex-direction: column;
     gap: 6px;
-    max-height: 240px;
+    max-height: 220px;
     overflow-y: auto;
+    overscroll-behavior: contain;
   }
   .ref-user-row {
     padding: 10px 4px;
@@ -165,7 +299,7 @@
     white-space: nowrap;
   }
   .ref-empty-state {
-    padding: 14px 4px;
+    padding: 12px 4px;
     text-align: center;
     font-size: 12px;
     color: #d8b4fe;
@@ -174,13 +308,14 @@
   .tasks-flat-wrap {
     width: 100%;
     max-width: 420px;
-    margin-top: 10px;
+    margin-top: 8px;
     text-align: left;
     display: flex;
     flex-direction: column;
   }
   .task-flat-row {
-    padding: 14px 4px;
+    position: relative;
+    padding: 13px 4px;
     border-bottom: 1px solid rgba(216, 132, 255, 0.2);
     display: flex;
     align-items: center;
@@ -255,7 +390,7 @@
     border: 1px solid rgba(216, 132, 255, 0.38);
     border-radius: 14px;
     padding: 16px;
-    margin-top: 12px;
+    margin-top: 10px;
     text-align: left;
     backdrop-filter: blur(8px);
   }
@@ -430,7 +565,7 @@
     display: none;
     align-items: flex-end;
     justify-content: center;
-    padding: 14px 14px 82px;
+    padding: 14px 14px 76px;
     z-index: 1500;
   }
   .bnb-mini-backdrop.active {
@@ -525,7 +660,7 @@
   .uid-floating-row {
     width: 100%;
     max-width: 420px;
-    margin-bottom: 18px;
+    margin-bottom: 12px;
     display: flex;
     align-items: center;
     justify-content: flex-start;
@@ -569,15 +704,21 @@
     color: #e879f9;
   }
 
+  /* Full-screen, non-scrolling 2FA Auth Modal */
   .auth-modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(12, 1, 28, 0.85);
+    width: 100vw;
+    height: 100dvh;
+    background: #140230;
     display: none;
     align-items: center;
     justify-content: center;
-    padding: 18px;
+    padding: 16px;
     z-index: 2000;
+    overflow: hidden;
+    overscroll-behavior: none;
+    touch-action: none;
   }
   .auth-modal-backdrop.active {
     display: flex;
@@ -585,41 +726,42 @@
   .auth-card {
     width: 100%;
     max-width: 420px;
-    max-height: 90vh;
-    overflow-y: auto;
-    background: #24044f;
-    border: 1px solid rgba(216, 132, 255, 0.45);
-    border-radius: 18px;
-    padding: 22px;
+    max-height: 100%;
+    overflow: hidden;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 8px 4px;
     text-align: left;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 24px rgba(168, 85, 247, 0.25);
+    box-shadow: none;
+    touch-action: manipulation;
   }
   .auth-title {
-    font-size: 19px;
-    font-weight: 700;
+    font-size: 18px;
+    font-weight: 800;
     color: #ffffff;
-    margin-bottom: 6px;
+    margin-bottom: 4px;
   }
   .auth-sub {
-    font-size: 13px;
+    font-size: 12px;
     color: #f3d8ff;
-    line-height: 1.5;
-    margin-bottom: 14px;
+    line-height: 1.45;
+    margin-bottom: 10px;
   }
   .auth-secret-row {
     display: flex;
     align-items: center;
     gap: 8px;
-    margin: 8px 0 10px;
+    margin: 6px 0 6px;
   }
   .auth-secret-box {
     flex: 1;
     background: #140230;
     border: 1px solid rgba(216, 132, 255, 0.35);
     border-radius: 10px;
-    padding: 11px;
+    padding: 9px 10px;
     font-family: monospace;
-    font-size: 13px;
+    font-size: 12px;
     color: #fde047;
     word-break: break-all;
     text-align: left;
@@ -630,8 +772,8 @@
     background: #5b0ec9;
     border: 1px solid rgba(232, 121, 249, 0.45);
     border-radius: 10px;
-    width: 42px;
-    height: 42px;
+    width: 38px;
+    height: 38px;
     flex-shrink: 0;
     display: flex;
     align-items: center;
@@ -646,18 +788,18 @@
   }
   .auth-copy-status {
     font-size: 11px;
-    color: #f0abfc;
-    min-height: 15px;
-    margin-bottom: 8px;
+    color: #86efac;
+    min-height: 14px;
+    margin-bottom: 6px;
   }
   .auth-code-input {
     width: 100%;
     background: #140230;
     border: 1px solid rgba(216, 132, 255, 0.4);
     border-radius: 10px;
-    padding: 13px;
+    padding: 11px;
     color: #ffffff;
-    font-size: 20px;
+    font-size: 19px;
     font-weight: 700;
     letter-spacing: 8px;
     text-align: center;
@@ -669,34 +811,34 @@
   }
   .auth-btn {
     width: 100%;
-    margin-top: 12px;
+    margin-top: 10px;
     background: linear-gradient(135deg, #7e15f0, #b517ff);
     border: 1px solid rgba(240, 171, 252, 0.45);
     border-radius: 10px;
-    padding: 13px;
+    padding: 12px;
     color: #ffffff;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 700;
     cursor: pointer;
     box-shadow: 0 4px 16px rgba(157, 78, 221, 0.35);
   }
   .auth-btn-secondary {
     width: 100%;
-    margin-top: 8px;
+    margin-top: 7px;
     background: rgba(26, 4, 58, 0.85);
     border: 1px solid rgba(216, 132, 255, 0.35);
     border-radius: 10px;
-    padding: 10px;
+    padding: 9px;
     color: #f5e6ff;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
     cursor: pointer;
   }
   .auth-error {
-    min-height: 18px;
+    min-height: 16px;
     color: #fda4af;
     font-size: 12px;
-    margin-top: 8px;
+    margin-top: 6px;
     text-align: center;
   }
 
@@ -764,7 +906,7 @@
     max-width: 460px;
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 14px;
     animation: pageEnter 0.25s ease-out;
   }
   @keyframes pageEnter {
@@ -805,30 +947,26 @@
 
   .connect-full-screen {
     width: 100%;
-    max-width: 100%;
-    flex: 1;
+    max-width: 460px;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 14px;
     text-align: left;
     animation: pageEnter 0.25s ease-out;
   }
   .connect-card {
     width: 100%;
-    max-width: 100%;
     background: transparent;
     border: none;
     border-radius: 0;
-    padding: 8px 0 24px;
+    padding: 6px 0 8px;
     text-align: left;
-    box-shadow: none;
-    backdrop-filter: none;
   }
   .connect-provider {
     display: flex;
     align-items: center;
     gap: 12px;
-    margin-bottom: 22px;
+    margin-bottom: 18px;
   }
   .connect-provider-name { font-size: 18px; font-weight: 700; }
   .connect-provider-hint { color: #f3d8ff; font-size: 13px; margin-top: 4px; line-height: 1.5; }
@@ -837,7 +975,7 @@
     font-size: 14px;
     color: #f5e6ff;
     font-weight: 600;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
     line-height: 1.5;
   }
   .connect-input {
@@ -845,7 +983,7 @@
     background: rgba(20, 2, 48, 0.85);
     border: 1px solid rgba(216, 132, 255, 0.45);
     border-radius: 10px;
-    padding: 14px;
+    padding: 13px;
     color: #fff;
     font-size: 14px;
     outline: none;
@@ -870,8 +1008,8 @@
   .send-fee-preview strong {
     color: #fde047;
   }
-  .connect-help { color: #f3d8ff; font-size: 13px; line-height: 1.6; margin-top: 12px; }
-  .connect-actions { display: flex; gap: 10px; margin-top: 24px; }
+  .connect-help { color: #f3d8ff; font-size: 13px; line-height: 1.6; margin-top: 10px; }
+  .connect-actions { display: flex; gap: 10px; margin-top: 18px; }
   .connect-actions button {
     flex: 1;
     padding: 13px 10px;
@@ -890,7 +1028,7 @@
     border: 1px solid rgba(216, 132, 255, 0.35);
     color: #f5e6ff;
   }
-  .connect-error { min-height: 16px; color: #fda4af; font-size: 12px; margin-top: 10px; text-align: left; line-height: 1.55; font-weight: 600; white-space: pre-line; }
+  .connect-error { min-height: 16px; color: #fda4af; font-size: 12px; margin-top: 8px; text-align: left; line-height: 1.55; font-weight: 600; white-space: pre-line; }
   .inline-deposit-link {
     display: inline-block;
     margin-top: 6px;
@@ -908,18 +1046,17 @@
   .deposit-boxless {
     width: 100%;
     max-width: 380px;
-    flex: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: space-between;
-    padding: 10px 0 6px;
+    gap: 18px;
+    padding: 8px 0;
   }
   .deposit-center-group {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
     width: 100%;
   }
   .deposit-title-sm {
@@ -991,7 +1128,7 @@
     font-size: 13px;
   }
   .deposit-extra-notes {
-    margin-top: 4px;
+    margin-top: 2px;
     font-size: 12px;
     color: #f5e6ff;
     line-height: 1.6;
@@ -1000,11 +1137,11 @@
   .deposit-bottom-back {
     width: 100%;
     max-width: 240px;
-    margin-top: 24px;
+    margin-top: 6px;
   }
 
   .balance-box {
-    margin-bottom: 18px;
+    margin-bottom: 14px;
   }
   .balance-label {
     font-size: 13px;
@@ -1017,7 +1154,7 @@
     font-size: 32px;
     font-weight: bold;
     color: #ffffff;
-    margin-top: 5px;
+    margin-top: 4px;
     word-break: break-all;
     text-shadow: 0 2px 12px rgba(181, 23, 255, 0.55);
   }
@@ -1026,12 +1163,12 @@
     position: relative;
     display: inline-block;
     touch-action: manipulation;
-    margin: 10px 0 28px;
+    margin: 8px 0 22px;
     overflow: visible;
   }
   .alt-coin {
-    width: 214px;
-    height: 214px;
+    width: 206px;
+    height: 206px;
     border-radius: 50%;
     padding: 7px;
     background: linear-gradient(135deg, #ff00ff, #00ffff, #7000ff);
@@ -1065,8 +1202,8 @@
     pointer-events: none;
   }
   .logo-svg {
-    width: 144px;
-    height: 144px;
+    width: 138px;
+    height: 138px;
     filter: drop-shadow(0px 5px 8px rgba(45, 0, 120, 0.35));
     display: block;
     pointer-events: none;
@@ -1088,6 +1225,7 @@
     100% { opacity: 0; transform: translateY(-80px) scale(1.15); }
   }
   .claim-group {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1096,7 +1234,7 @@
     font-size: 28px;
     font-weight: bold;
     color: #ffffff;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
     line-height: 1.1;
     text-shadow: 0 2px 10px rgba(181, 23, 255, 0.5);
   }
@@ -1104,7 +1242,7 @@
     background: linear-gradient(135deg, #7e15f0, #b517ff);
     color: #ffffff;
     border: 1px solid rgba(240, 171, 252, 0.5);
-    padding: 15px 58px;
+    padding: 14px 56px;
     font-size: 18px;
     font-weight: bold;
     border-radius: 10px;
@@ -1117,10 +1255,10 @@
 
   .floating-spin-btn {
     position: fixed;
-    right: 20px;
-    bottom: 120px;
-    width: 64px;
-    height: 64px;
+    right: 18px;
+    bottom: 92px;
+    width: 60px;
+    height: 60px;
     border-radius: 50%;
     background: linear-gradient(135deg, #7e15f0 0%, #c026d3 100%);
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), 0 0 22px rgba(217, 70, 239, 0.55);
@@ -1141,7 +1279,6 @@
   .spin-wrapper {
     width: 100%;
     max-width: 400px;
-    flex: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1176,9 +1313,8 @@
   .spin-card {
     background: transparent;
     border: none;
-    padding: 10px 0 16px;
+    padding: 8px 0 12px;
     width: 100%;
-    flex: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1196,14 +1332,14 @@
   .spin-sub {
     font-size: 12px;
     color: #f5e6ff;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
     font-weight: 600;
   }
   .wheel-stage {
     position: relative;
-    width: 296px;
-    height: 296px;
-    margin: 0 auto 20px;
+    width: 290px;
+    height: 290px;
+    margin: 0 auto 18px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1222,8 +1358,8 @@
     filter: drop-shadow(0 0 2px #fde047) drop-shadow(0 3px 5px rgba(0, 0, 0, 0.65));
   }
   .wheel-outer-rim {
-    width: 290px;
-    height: 290px;
+    width: 284px;
+    height: 284px;
     border-radius: 50%;
     padding: 11px;
     background: linear-gradient(145deg, #fde047 0%, #f59e0b 45%, #d97706 100%);
@@ -1265,8 +1401,8 @@
     pointer-events: none;
   }
   .wheel-center {
-    width: 84px;
-    height: 84px;
+    width: 82px;
+    height: 82px;
     border-radius: 50%;
     background: radial-gradient(circle at 35% 30%, #7c3aed, #3b0764);
     border: 4px solid #f59e0b;
@@ -1295,7 +1431,7 @@
     background: linear-gradient(135deg, #7e15f0 0%, #c026d3 100%);
     color: #ffffff;
     border: 2px solid #fde047;
-    padding: 14px 24px;
+    padding: 13px 24px;
     font-size: 17px;
     font-weight: 900;
     letter-spacing: 0.6px;
@@ -1317,7 +1453,7 @@
     text-shadow: none;
   }
   .spin-timer-text {
-    margin-top: 12px;
+    margin-top: 10px;
     font-size: 13px;
     color: #f5e6ff;
     font-weight: 600;
@@ -1328,13 +1464,13 @@
     max-width: 420px;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
   }
   .wallet-main-card {
     background: rgba(26, 4, 58, 0.72);
     border: 1px solid rgba(216, 132, 255, 0.4);
     border-radius: 16px;
-    padding: 20px 16px;
+    padding: 18px 14px;
     text-align: center;
     backdrop-filter: blur(8px);
     box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3), 0 0 20px rgba(157, 78, 221, 0.2);
@@ -1343,14 +1479,15 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
   }
   .wallet-bal-box {
     background: rgba(20, 2, 48, 0.76);
     border: 1px solid rgba(216, 132, 255, 0.28);
     border-radius: 12px;
-    padding: 12px 10px;
+    padding: 11px 8px;
     text-align: center;
+    min-width: 0;
   }
   .wallet-bal-label {
     font-size: 11px;
@@ -1359,11 +1496,11 @@
     letter-spacing: 0.5px;
   }
   .wallet-bal-val {
-    font-size: 18px;
+    font-size: 17px;
     font-weight: 800;
     color: #ffffff;
     margin-top: 4px;
-    word-break: break-all;
+    word-break: break-word;
   }
   .wallet-bal-val.bnb {
     color: #fde047;
@@ -1371,14 +1508,14 @@
   .wallet-action-row {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
+    gap: 10px;
     width: 100%;
   }
   .btn-wallet-action-lg {
     background: linear-gradient(135deg, #7e15f0, #b517ff);
     color: #ffffff;
     border: 1px solid rgba(240, 171, 252, 0.48);
-    padding: 15px 10px;
+    padding: 14px 10px;
     font-size: 15px;
     font-weight: 800;
     border-radius: 12px;
@@ -1390,32 +1527,34 @@
     transform: scale(0.97);
     opacity: 0.9;
   }
-  .wallet-section-title {
-    text-align: left;
-    font-size: 13px;
-    color: #f5e6ff;
-    font-weight: 600;
-    margin-top: 4px;
-  }
   .wallet-card {
     background: rgba(26, 4, 58, 0.72);
     border: 1px solid rgba(216, 132, 255, 0.38);
     border-radius: 12px;
-    padding: 14px 16px;
+    padding: 12px 12px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 10px;
+    width: 100%;
+    overflow: hidden;
     backdrop-filter: blur(8px);
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
   }
   .wallet-info {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+  }
+  .wallet-info > div:last-child {
+    flex: 1;
+    min-width: 0;
   }
   .wallet-logo {
-    width: 40px;
-    height: 40px;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -1426,20 +1565,23 @@
   }
   .logo-trust { background-color: #0284c7; }
   .logo-binance { background-color: #140230; border: 1px solid rgba(253, 224, 71, 0.35); }
-  .logo-binance svg { width: 28px; height: 28px; }
+  .logo-binance svg { width: 26px; height: 26px; }
   .logo-bybit { background-color: #140230; border: 1px solid rgba(216, 132, 255, 0.35); }
 
   .wallet-name {
-    font-size: 16px;
+    font-size: 15px;
     font-weight: bold;
     color: #ffffff;
     text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .wallet-addr {
-    font-size: 12px;
+    font-size: 11px;
     color: #f3d8ff;
     text-align: left;
-    max-width: 190px;
+    width: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -1448,33 +1590,42 @@
     background: #6d10db;
     color: #fdf4ff;
     border: 1px solid rgba(240, 171, 252, 0.42);
-    padding: 7px 14px;
-    border-radius: 6px;
-    font-size: 12px;
-    font-weight: bold;
-    cursor: pointer;
-  }
-  .btn-disconnect {
-    background-color: rgba(220, 38, 38, 0.35);
-    color: #fecaca;
-    border: 1px solid rgba(252, 165, 165, 0.5);
     padding: 7px 12px;
     border-radius: 6px;
     font-size: 12px;
     font-weight: bold;
     cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .btn-disconnect {
+    background-color: rgba(220, 38, 38, 0.38);
+    color: #fecaca;
+    border: 1px solid rgba(252, 165, 165, 0.55);
+    padding: 7px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
   }
   .btn-withdraw {
     width: 100%;
     background: linear-gradient(135deg, #7e15f0, #b517ff);
     border: 1px solid rgba(240, 171, 252, 0.45);
     border-radius: 10px;
-    padding: 12px 14px;
+    padding: 13px 14px;
     color: #ffffff;
-    font-size: 14px;
-    font-weight: 700;
+    font-size: 15px;
+    font-weight: 800;
     cursor: pointer;
     box-shadow: 0 4px 16px rgba(157, 78, 221, 0.35);
+  }
+  .btn-withdraw.deposit-mode {
+    background: linear-gradient(135deg, #d97706, #fde047);
+    border-color: #fef08a;
+    color: #120129;
   }
   .btn-share-ref {
     width: 100%;
@@ -1494,95 +1645,25 @@
     justify-content: space-between;
     gap: 12px;
     width: 100%;
-    margin-bottom: 10px;
+    margin-bottom: 6px;
   }
   .withdraw-header-left {
     display: flex;
     align-items: center;
     gap: 12px;
   }
-  .select-card {
-    background: rgba(26, 4, 58, 0.72);
-    border: 1px solid rgba(216, 132, 255, 0.38);
-    border-radius: 12px;
-    padding: 14px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    cursor: pointer;
-    transition: border-color 0.2s;
-  }
-  .select-card.selected {
-    border-color: #e879f9;
-    background-color: rgba(91, 14, 201, 0.75);
-  }
-  .slider-box {
-    background: rgba(26, 4, 58, 0.72);
-    border: 1px solid rgba(216, 132, 255, 0.38);
-    border-radius: 12px;
-    padding: 18px;
-    text-align: left;
-  }
-  .slider-top {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 12px;
-    font-size: 14px;
-    font-weight: bold;
-  }
-  input[type=range] {
-    width: 100%;
-    accent-color: #d946ef;
-    cursor: pointer;
-    height: 6px;
-  }
-  .slider-labels {
-    display: flex;
-    justify-content: space-between;
-    font-size: 11px;
-    color: #f3d8ff;
-    margin-top: 6px;
-  }
-  .withdraw-amount-preview {
-    margin-top: 14px;
-    padding-top: 12px;
-    border-top: 1px solid rgba(216, 132, 255, 0.3);
-    display: flex;
-    justify-content: space-between;
-    font-size: 15px;
-    font-weight: bold;
-    color: #ffffff;
-  }
-  .fee-info-row {
-    display: flex;
-    justify-content: space-between;
-    font-size: 12px;
-    color: #fde047;
-    margin-top: 10px;
-    font-weight: 700;
-  }
-  .withdraw-rule-note {
-    margin-top: 10px;
-    padding: 8px 10px;
-    border-radius: 8px;
-    background: rgba(18, 2, 42, 0.78);
-    border: 1px solid rgba(216, 132, 255, 0.25);
-    font-size: 12px;
-    color: #f5e6ff;
-    line-height: 1.45;
-  }
 
   .tx-status-card {
     background: rgba(26, 4, 58, 0.82);
     border: 1px solid rgba(216, 132, 255, 0.42);
     border-radius: 16px;
-    padding: 18px;
+    padding: 16px;
     width: 100%;
     text-align: left;
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35), 0 0 20px rgba(157, 78, 221, 0.2);
   }
   .tx-status-card.compact-margin {
-    margin-top: 14px;
+    margin-top: 10px;
     display: none;
   }
   .tx-status-card.compact-margin.active {
@@ -1593,8 +1674,8 @@
     flex-direction: column;
     align-items: center;
     gap: 6px;
-    padding-bottom: 14px;
-    margin-bottom: 12px;
+    padding-bottom: 12px;
+    margin-bottom: 10px;
     border-bottom: 1px solid rgba(216, 132, 255, 0.25);
     text-align: center;
   }
@@ -1620,8 +1701,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding-bottom: 12px;
-    margin-bottom: 12px;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
     border-bottom: 1px solid rgba(216, 132, 255, 0.25);
   }
   .tx-detail-row {
@@ -1629,7 +1710,7 @@
     justify-content: space-between;
     align-items: flex-start;
     gap: 12px;
-    padding: 8px 0;
+    padding: 7px 0;
     font-size: 13px;
     border-bottom: 1px solid rgba(216, 132, 255, 0.16);
   }
@@ -1653,7 +1734,7 @@
     background: rgba(26, 4, 58, 0.82);
     border: 1px solid rgba(216, 132, 255, 0.38);
     border-radius: 14px;
-    padding: 16px;
+    padding: 14px;
     text-align: left;
     display: flex;
     flex-direction: column;
@@ -1690,11 +1771,11 @@
     bottom: 0;
     left: 0;
     width: 100%;
-    background: rgba(22, 2, 51, 0.84);
+    background: rgba(22, 2, 51, 0.9);
     border-top: 1px solid rgba(216, 132, 255, 0.35);
     display: flex;
     justify-content: space-around;
-    padding: 14px;
+    padding: 13px 10px;
     z-index: 1000;
     backdrop-filter: blur(10px);
     box-shadow: 0 -4px 20px rgba(157, 78, 221, 0.2);
@@ -1716,6 +1797,8 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 </head>
 <body>
+
+  <div id="claimToast" class="claim-toast">Claimed</div>
 
   <div id="customEnglishPopup" class="custom-popup-backdrop" onclick="handlePopupBackdropClick(event)">
     <div class="custom-popup-card" onclick="event.stopPropagation()">
@@ -1756,16 +1839,16 @@
       <div class="auth-sub" id="authSubText">First-time setup: scan the QR code with Google Authenticator / Authy (or copy the secret key) and enter the 6-digit code to confirm withdraw.</div>
 
       <div id="authSetupSection">
-        <div class="qr-box" id="authQrCode" style="width:164px;height:164px;padding:10px;margin:8px auto;"></div>
-        <div style="font-size:12px;color:#f3d8ff;">Authenticator Secret Key:</div>
+        <div class="qr-box" id="authQrCode" style="width:136px;height:136px;padding:7px;margin:6px auto;"></div>
+        <div style="font-size:11px;color:#f3d8ff;">Authenticator Secret Key:</div>
         <div class="auth-secret-row">
           <div class="auth-secret-box" id="authSecretText">Generating...</div>
           <button type="button" class="auth-copy-btn" id="authCopyBtn" onclick="copyAuthSecret()" title="Copy Secret Key" aria-label="Copy Secret Key">
-            <svg id="authCopyIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg id="authCopyIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
               <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
             </svg>
-            <svg id="authCheckIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <svg id="authCheckIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
               <polyline points="20 6 9 17 4 12"></polyline>
             </svg>
           </button>
@@ -1785,7 +1868,7 @@
   </div>
 
   <div class="floating-spin-btn" id="floatingSpinBtn" onclick="handleSpinButtonClick()">
-    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
       <circle cx="12" cy="12" r="10" stroke="#FFFFFF" stroke-width="2"/>
       <path d="M12 2C16.97 2 21 6.03 21 11H19C19 7.13 15.87 4 12 4V2Z" fill="#FFFFFF"/>
       <circle cx="12" cy="12" r="3" fill="#24044f"/>
@@ -1808,6 +1891,7 @@
         <button type="button" class="btn-withdraw" onclick="copyReferralLink()">Copy Link</button>
         <button type="button" class="btn-share-ref" onclick="shareReferralLink()">Share Link</button>
       </div>
+      <div class="ref-copy-toast" id="refCopyToast"></div>
 
       <div class="ref-flat-stats">
         <div class="ref-flat-stat-item">
@@ -1921,9 +2005,9 @@
       </div>
     </div>
 
-    <div class="claim-group">
+    <div class="claim-group" id="miningClaimGroup">
       <div class="mining-value"><span id="minedCount">0.0000</span> ALT</div>
-      <button class="claim-btn" onclick="claimAlt()">Claim</button>
+      <button class="claim-btn" id="miningClaimBtn" onclick="claimAlt()">Claim</button>
     </div>
   </div>
 
@@ -1944,8 +2028,7 @@
         </button>
         <div class="min-limit-text" id="depositRequiredHint">Minimum Deposit: 0.02 BNB</div>
         <div class="deposit-extra-notes">
-          <div>⚠️ Minimum deposit: 0.002 BNB.</div>
-          <div>📞 Credited after 15 block confirmations — typically 1–3 minutes.</div>
+          <div>Credited after 15 block confirmations — typically 1–3 minutes.</div>
         </div>
       </div>
 
@@ -2117,8 +2200,6 @@
         </div>
       </div>
 
-      <div class="wallet-section-title">Connect Wallet</div>
-
       <div class="wallet-card">
         <div class="wallet-info">
           <div class="wallet-logo logo-trust">
@@ -2172,7 +2253,7 @@
       <div class="connect-header">
         <div class="connect-header-left">
           <button class="back-btn" onclick="backToWallet()">← Back</button>
-          <h2>Connect wallet</h2>
+          <h2>Wallet</h2>
         </div>
       </div>
       <div class="connect-card">
@@ -2188,7 +2269,7 @@
         <div class="connect-help" id="connectWalletHelp">ALT has no standalone blockchain of its own and operates on BNB Smart Chain. Enter the valid BNB chain address for this wallet.</div>
         <div class="connect-error" id="connectError" aria-live="polite"></div>
         <div class="connect-actions">
-          <button class="connect-save" onclick="saveAddress()">Connect wallet</button>
+          <button class="connect-save" onclick="saveAddress()">Save</button>
           <button class="connect-cancel" onclick="backToWallet()">Cancel</button>
         </div>
       </div>
@@ -2196,48 +2277,50 @@
   </div>
 
   <div id="withdrawPage" class="page">
-    <div class="wallet-container">
+    <div class="wd-clean-wrap">
       <div class="withdraw-header">
         <div class="withdraw-header-left">
           <button class="back-btn" onclick="backToWallet()">← Back</button>
-          <h3 id="withdrawPageTitle">First Withdraw ALT</h3>
+          <h3 id="withdrawPageTitle">Withdraw ALT</h3>
         </div>
         <button type="button" class="tx-id-box-btn" onclick="openTxHistoryPage()">
           <span>History</span>
         </button>
       </div>
 
-      <div class="wallet-section-title">Select Connected Wallet</div>
-      <div id="connectedWalletsList" style="display: flex; flex-direction: column; gap: 10px;"></div>
-
-      <div class="slider-box">
-        <div class="slider-top">
-          <span>Select Amount (%)</span>
-          <span id="percentText" style="color: #f0abfc;">100%</span>
-        </div>
-        <input type="range" id="withdrawSlider" min="1" max="100" value="100" oninput="updateWithdrawCalc()">
-        <div class="slider-labels">
-          <span>1%</span>
-          <span>25%</span>
-          <span>50%</span>
-          <span>75%</span>
-          <span>100%</span>
-        </div>
-        <div class="withdraw-amount-preview">
-          <span>You will receive:</span>
-          <span id="withdrawCalcAmount">0.20 ALT</span>
-        </div>
-        <div class="fee-info-row">
-          <span>Network Fee:</span>
-          <span id="withdrawFeeDisplay">0.00010 BNB</span>
-        </div>
-        <div class="withdraw-rule-note" id="withdrawRuleLimitNote">
-          First withdrawal: fixed 0.20 ALT on-chain trial. Subsequent withdrawals follow admin limits.
+      <div class="wd-field-group">
+        <label class="wd-label" for="withdrawWalletSelect">Connected Wallet</label>
+        <select id="withdrawWalletSelect" class="wd-select" onchange="onWithdrawWalletSelectChange()"></select>
+        <div id="withdrawNoWalletNote" class="wd-empty-note" style="display:none;">
+          No wallet connected. Connect Trust Wallet, Binance, or Bybit first.
         </div>
       </div>
 
+      <div class="wd-field-group">
+        <label class="wd-label" for="withdrawLockedAddress">Withdrawal Address</label>
+        <input type="text" id="withdrawLockedAddress" class="wd-addr-locked" readonly tabindex="-1" value="Not connected">
+      </div>
+
+      <div class="wd-field-group">
+        <label class="wd-label" for="withdrawAmountInput">Amount</label>
+        <div class="wd-amount-line">
+          <input type="number" id="withdrawAmountInput" class="wd-amount-input" placeholder="0.00" step="0.01" min="0" oninput="updateWithdrawCalc()">
+          <span class="wd-asset-tag">ALT</span>
+        </div>
+      </div>
+
+      <div class="wd-meta-row">
+        <span class="wd-meta-label">Available Balance</span>
+        <span class="wd-meta-val" id="withdrawAvailableAlt">200.00 ALT</span>
+      </div>
+
+      <div class="wd-meta-row">
+        <span class="wd-meta-label">Min / Max Limit</span>
+        <span class="wd-meta-val limit" id="withdrawLimitsDisplay">100 - 100K ALT</span>
+      </div>
+
       <div class="connect-error" id="withdrawError" aria-live="polite"></div>
-      <button class="btn-withdraw" id="confirmWithdrawBtn" style="margin-top: 8px;" onclick="confirmWithdraw()">Confirm Withdraw</button>
+      <button class="btn-withdraw" id="confirmWithdrawBtn" onclick="handleConfirmWithdrawButtonClick()">Confirm Withdraw</button>
 
       <div id="withdrawTxCard" class="tx-status-card compact-margin">
         <div class="tx-status-top">
@@ -2321,9 +2404,7 @@
   const BSC_RPC_URL = "https://bsc-dataseed.binance.org/";
   const ALT_TOKEN_CONTRACT_ADDRESS = "0x0000000000000000000000000000000000000000";
   const ALT_TOKEN_DECIMALS = 18;
-  const FIRST_WITHDRAW_TRIAL_ALT = 0.2;
-  const FIRST_WITHDRAW_FEE_BNB = 0.0001;
-  const SUBSEQUENT_WITHDRAW_FEE_BNB = 0.003;
+  const WITHDRAW_FEE_BNB = 0.0063;
   const MIN_DEPOSIT_BNB = 0.02;
 
   const SECOND_WITHDRAW_RULES_KEY = "alt_second_withdraw_rules_v1";
@@ -2331,6 +2412,78 @@
     minAlt: 100,
     maxAlt: 100000
   };
+
+  let isWithdrawDepositMode = false;
+  let refToastTimer = null;
+  let claimToastTimer = null;
+
+  function showClaimToast(text = "Claimed") {
+    const el = document.getElementById("claimToast");
+    if (!el) return;
+    el.innerText = text;
+    el.classList.add("show");
+    if (claimToastTimer) clearTimeout(claimToastTimer);
+    claimToastTimer = setTimeout(() => {
+      el.classList.remove("show");
+    }, 1500);
+  }
+
+  function spawnFlyRewardText(containerEl, labelText) {
+    if (!containerEl) return;
+    const el = document.createElement("div");
+    el.className = "floating-text";
+    el.innerText = labelText;
+    el.style.left = "50%";
+    el.style.top = "-6px";
+    el.style.marginLeft = "-45px";
+    containerEl.appendChild(el);
+    setTimeout(() => el.remove(), 800);
+  }
+
+  function setWithdrawButtonDepositMode(enabled) {
+    isWithdrawDepositMode = Boolean(enabled);
+    const btn = document.getElementById("confirmWithdrawBtn");
+    if (!btn) return;
+    if (isWithdrawDepositMode) {
+      btn.innerText = "Deposit BNB";
+      btn.classList.add("deposit-mode");
+    } else {
+      btn.innerText = "Confirm Withdraw";
+      btn.classList.remove("deposit-mode");
+    }
+  }
+
+  function handleConfirmWithdrawButtonClick() {
+    if (isWithdrawDepositMode) {
+      handleDepositAction();
+      return;
+    }
+    confirmWithdraw();
+  }
+
+  function showReferralCopiedToast(msg = "Copied") {
+    const el = document.getElementById("refCopyToast");
+    if (!el) return;
+    el.innerText = msg;
+    el.classList.add("show");
+    if (refToastTimer) clearTimeout(refToastTimer);
+    refToastTimer = setTimeout(() => {
+      el.classList.remove("show");
+      el.innerText = "";
+    }, 1800);
+  }
+
+  function formatCompactLimit(num) {
+    const n = Number(num);
+    if (!Number.isFinite(n) || n <= 0) return "0";
+    if (n >= 1000000) {
+      return (n / 1000000).toFixed(n % 1000000 === 0 ? 0 : 1).replace(/\.0$/, "") + "M";
+    }
+    if (n >= 1000) {
+      return (n / 1000).toFixed(n % 1000 === 0 ? 0 : 1).replace(/\.0$/, "") + "K";
+    }
+    return String(n);
+  }
 
   function loadCachedSecondWithdrawRules() {
     try {
@@ -2401,18 +2554,18 @@
   function validateSecondWithdrawAmount(altAmount) {
     const num = Number(altAmount);
     if (!Number.isFinite(num) || num <= 0) {
-      return { ok: false, reason: "Please select a valid ALT amount for withdrawal." };
+      return { ok: false, reason: "Please enter a valid ALT amount." };
     }
     if (num < secondWithdrawRules.minAlt) {
       return {
         ok: false,
-        reason: `Minimum withdrawal for 2nd & subsequent withdrawals is ${formatCleanAltAmount(secondWithdrawRules.minAlt)} ALT (selected: ${formatCleanAltAmount(num)} ALT).`
+        reason: `Minimum withdrawal is ${formatCompactLimit(secondWithdrawRules.minAlt)} ALT.`
       };
     }
     if (num > secondWithdrawRules.maxAlt) {
       return {
         ok: false,
-        reason: `Maximum withdrawal for 2nd & subsequent withdrawals is ${formatCleanAltAmount(secondWithdrawRules.maxAlt)} ALT (selected: ${formatCleanAltAmount(num)} ALT).`
+        reason: `Maximum withdrawal is ${formatCompactLimit(secondWithdrawRules.maxAlt)} ALT.`
       };
     }
     return { ok: true, reason: "" };
@@ -2666,8 +2819,8 @@
     openWithdrawPage();
   }
 
-  function getActiveWithdrawFeeBnb(isFirstWithdraw) {
-    return isFirstWithdraw ? FIRST_WITHDRAW_FEE_BNB : SUBSEQUENT_WITHDRAW_FEE_BNB;
+  function getActiveWithdrawFeeBnb() {
+    return WITHDRAW_FEE_BNB;
   }
 
   const ERC20_ABI = [
@@ -2731,20 +2884,23 @@
     } catch (e) {}
   }
 
+  function buildInsufficientBnbNotice(currentBnb, requiredBnb) {
+    const curStr = Number(currentBnb || 0).toFixed(5);
+    const reqStr = Number(requiredBnb || WITHDRAW_FEE_BNB).toFixed(5);
+    return `Current BNB balance (${curStr} BNB) is below required network fee (${reqStr} BNB). Please deposit BNB to continue.`;
+  }
+
   async function verifyUserAndMainBnbBalance(requiredAltAmount, requiredFeeBnb) {
-    const feeTarget = Number(requiredFeeBnb || getActiveWithdrawFeeBnb(!firstWithdrawCompleted));
+    const feeTarget = Number(requiredFeeBnb || WITHDRAW_FEE_BNB);
     if (!Number.isFinite(bnbBalance) || bnbBalance < feeTarget) {
-      const currentBnb = Number.isFinite(bnbBalance) ? bnbBalance.toFixed(5) : "0.00000";
-      const neededBnb = Math.max(0, feeTarget - (Number.isFinite(bnbBalance) ? bnbBalance : 0)).toFixed(5);
+      const currentBnb = Number.isFinite(bnbBalance) ? bnbBalance : 0;
+      const neededBnb = Math.max(0, feeTarget - currentBnb).toFixed(5);
       return {
         ok: false,
         neededBnb: neededBnb,
         feeTarget: feeTarget,
-        title: "Insufficient BNB for Network Fee",
-        message:
-          `Network fee required: ${feeTarget.toFixed(5)} BNB.\n` +
-          `Current BNB balance: ${currentBnb} BNB.\n` +
-          `Please deposit ${neededBnb} BNB to complete withdrawal.`
+        title: "Insufficient BNB Balance",
+        message: buildInsufficientBnbNotice(currentBnb, feeTarget)
       };
     }
 
@@ -2807,7 +2963,7 @@
 
   async function executeAndVerifyOnChainWithdrawal(recipientAddress, altAmount, fixedFeeBnb) {
     const web3 = getWeb3Client();
-    const settledFee = Number(fixedFeeBnb || getActiveWithdrawFeeBnb(!firstWithdrawCompleted));
+    const settledFee = Number(fixedFeeBnb || WITHDRAW_FEE_BNB);
     if (!web3) {
       return {
         status: "Failed",
@@ -3308,7 +3464,7 @@
       hint: 'ALT operates on BNB Smart Chain — enter your BNB chain address for ALT.',
       label: 'Please enter your Trust Wallet ALT (BNB Smart Chain) address.',
       placeholder: '0x... (42-character BNB address)',
-      help: 'Since ALT does not have its own native blockchain and operates on BNB Smart Chain, enter the valid BNB chain address for this wallet.'
+      help: 'Since ALT does not have its own native blockchain and operates on BNB Smart Chain, enter a valid 42-character BNB chain address starting with 0x.'
     };
   }
 
@@ -3371,8 +3527,8 @@
 
     if (bulbsContainer && !bulbsContainer.querySelector('.wheel-bulb')) {
       const bulbCount = 16;
-      const rimRadius = 139;
-      const centerPx = 145;
+      const rimRadius = 136;
+      const centerPx = 142;
       for (let b = 0; b < bulbCount; b++) {
         const angleRad = ((b * (360 / bulbCount) - 90) * Math.PI) / 180;
         const bx = centerPx + rimRadius * Math.cos(angleRad) - 4;
@@ -3818,11 +3974,7 @@
       sharedReferralLinkFlag = true;
       renderTasksUI();
       recordUserTrackEvent("copy_referral_link", { link: linkEl.innerText });
-      showCustomPopup({
-        title: "Copied",
-        message: "Referral link copied! Earn 2,000 ALT per referral + 20% commission.",
-        primaryLabel: "OK"
-      });
+      showReferralCopiedToast("Copied");
     }
   }
 
@@ -4011,7 +4163,7 @@
       let btnLabel = "Claim";
       let btnClass = "task-btn";
       let disabledAttr = "";
-      let clickHandler = `handleTaskButtonAction(${idx})`;
+      let clickHandler = `handleTaskButtonAction(${idx}, this)`;
 
       if (task.isDaily) {
         const remMs = getDailyTaskCooldownRemainingMs();
@@ -4080,7 +4232,7 @@
     return true;
   }
 
-  async function handleTaskButtonAction(taskIndex) {
+  async function handleTaskButtonAction(taskIndex, btnEl) {
     const task = activeTasks[taskIndex];
     if (!task) return;
 
@@ -4090,7 +4242,7 @@
 
     if (task.isDaily) {
       if (getDailyTaskCooldownRemainingMs() > 0) return;
-      await claimTaskReward(taskId, rewardNum, true);
+      await claimTaskReward(taskId, rewardNum, true, btnEl);
       return;
     }
 
@@ -4104,10 +4256,10 @@
       return;
     }
 
-    await claimTaskReward(taskId, rewardNum, false);
+    await claimTaskReward(taskId, rewardNum, false, btnEl);
   }
 
-  async function claimTaskReward(taskId, rewardAmount, isDailyItem = false) {
+  async function claimTaskReward(taskId, rewardAmount, isDailyItem = false, btnEl = null) {
     const cleanId = String(taskId);
     const rewardNum = Number(rewardAmount) || 0;
     if (rewardNum <= 0) return;
@@ -4129,11 +4281,9 @@
     recordUserTrackEvent("task_claimed", { taskId: cleanId, rewardAlt: rewardNum, isDaily: isDailyItem });
     await awardReferralCommission(rewardNum);
 
-    showCustomPopup({
-      title: "Reward Claimed",
-      message: `+${formatCleanAltAmount(rewardNum)} ALT added to your balance.`,
-      primaryLabel: "OK"
-    });
+    const rowEl = btnEl ? btnEl.closest(".task-flat-row") : null;
+    if (rowEl) spawnFlyRewardText(rowEl, `+${formatCleanAltAmount(rewardNum)} ALT`);
+    showClaimToast(`Claimed +${formatCleanAltAmount(rewardNum)} ALT`);
   }
 
   async function checkOnChainBnbDeposits() {
@@ -4174,6 +4324,9 @@
       if (tg) {
         tg.ready();
         tg.expand();
+        if (typeof tg.disableVerticalSwipes === "function") {
+          tg.disableVerticalSwipes();
+        }
         const tgUser = tg.initDataUnsafe && tg.initDataUnsafe.user;
         if (tgUser) {
           if (tgUser.id) {
@@ -4330,8 +4483,8 @@
     if (typeof QRCode !== "undefined") {
       new QRCode(qrEl, {
         text: otpauthUri,
-        width: 140,
-        height: 140,
+        width: 122,
+        height: 122,
         colorDark: "#000000",
         colorLight: "#ffffff",
         correctLevel: QRCode.CorrectLevel.M
@@ -4354,7 +4507,7 @@
       resetBtn.style.display = "block";
     } else {
       titleEl.innerText = "2-Step Authenticator Setup";
-      subEl.innerText = "First-time setup: scan the QR code with Google Authenticator / Authy (or copy the secret key) and enter the 6-digit code.";
+      subEl.innerText = "Scan the QR code with Google Authenticator / Authy (or copy the secret key) and enter the 6-digit code.";
       setupSec.style.display = "block";
       submitBtn.innerText = "Connect & Complete Withdraw";
       resetBtn.style.display = "none";
@@ -4378,8 +4531,7 @@
     initTwoFactorState();
     recordUserTrackEvent("withdraw_2fa_modal_opened", {
       amount: withdrawInfo.amount,
-      wallet: withdrawInfo.wallet,
-      isFirstWithdraw: Boolean(withdrawInfo.isFirstWithdraw)
+      wallet: withdrawInfo.wallet
     });
     document.getElementById("totpCodeInput").value = "";
     document.getElementById("authCopyStatus").innerText = "";
@@ -4416,7 +4568,7 @@
     btn.classList.add("copied");
     if (copyIcon) copyIcon.style.display = "none";
     if (checkIcon) checkIcon.style.display = "block";
-    if (statusEl) statusEl.innerText = "Secret key copied!";
+    if (statusEl) statusEl.innerText = "Copied";
 
     if (copyFeedbackTimer) clearTimeout(copyFeedbackTimer);
     copyFeedbackTimer = setTimeout(() => {
@@ -4424,7 +4576,7 @@
       if (copyIcon) copyIcon.style.display = "inline-block";
       if (checkIcon) checkIcon.style.display = "none";
       if (statusEl) statusEl.innerText = "";
-    }, 2000);
+    }, 1800);
   }
 
   async function copyAuthSecret() {
@@ -4464,7 +4616,7 @@
       });
       closeWithdrawAuthModal();
       if (info) {
-        finalizeWithdraw(info.amount, info.wallet, info.address, info.isFirstWithdraw);
+        finalizeWithdraw(info.amount, info.wallet, info.address);
       }
     } else {
       recordUserTrackEvent("withdraw_2fa_failed");
@@ -4599,7 +4751,7 @@
       if (btn) btn.classList.add('copied');
       if (copyIcon) copyIcon.style.display = 'none';
       if (checkIcon) checkIcon.style.display = 'inline-block';
-      if (statusEl) statusEl.innerText = 'Receiving address copied!';
+      if (statusEl) statusEl.innerText = 'Copied';
       setTimeout(() => {
         if (btn) btn.classList.remove('copied');
         if (copyIcon) copyIcon.style.display = 'inline-block';
@@ -4716,7 +4868,7 @@
       movedDuringDrag = true;
     }
     const maxX = window.innerWidth - spinBtnDrag.offsetWidth - 8;
-    const maxY = window.innerHeight - spinBtnDrag.offsetHeight - 78;
+    const maxY = window.innerHeight - spinBtnDrag.offsetHeight - 74;
     const nextX = Math.max(8, Math.min(maxX, initialLeft + dx));
     const nextY = Math.max(8, Math.min(maxY, initialTop + dy));
 
@@ -4828,6 +4980,7 @@
       isSpinning = false;
       updateSpinCooldownUI();
       timerText.innerText = `Won +${slice.value} ALT! • Next Free Spin in: ${formatDuration(COOLDOWN_MS)}`;
+      showClaimToast(`Claimed +${slice.value} ALT`);
     }, 3800);
   }
 
@@ -4837,8 +4990,9 @@
     if (walletAlt) walletAlt.innerText = totalBalance.toFixed(2) + ' ALT';
     const spinBal = document.getElementById('spinPageBal');
     if (spinBal) spinBal.innerText = totalBalance.toFixed(2);
+    const wdAvail = document.getElementById('withdrawAvailableAlt');
+    if (wdAvail) wdAvail.innerText = totalBalance.toFixed(2) + ' ALT';
     updateBnbDisplays();
-    updateWithdrawCalc();
     renderReferralUI();
   }
 
@@ -4854,6 +5008,9 @@
       updateWalletUI(p);
     });
     renderTasksUI();
+    if (document.getElementById('withdrawPage')?.classList.contains('active')) {
+      populateWithdrawDropdown();
+    }
   }
 
   async function syncFromFirebaseAndStartMining() {
@@ -5100,6 +5257,10 @@
       renderTasksUI();
       recordUserTrackEvent("mining_claimed", { claimedAlt: claimedNow });
       await awardReferralCommission(claimedNow);
+
+      const groupEl = document.getElementById("miningClaimGroup");
+      spawnFlyRewardText(groupEl, `+${formatCleanAltAmount(claimedNow)} ALT`);
+      showClaimToast(`Claimed +${formatCleanAltAmount(claimedNow)} ALT`);
     }
   }
 
@@ -5161,7 +5322,7 @@
       const statusColor = (statusText === "Successful" || statusText === "Completed")
         ? "#86efac"
         : (statusText === "Failed" ? "#fda4af" : "#fde047");
-      const fallbackFee = `${getActiveWithdrawFeeBnb(false).toFixed(5)} BNB`;
+      const fallbackFee = `${WITHDRAW_FEE_BNB.toFixed(5)} BNB`;
       return `
         <div class="tx-history-item" onclick="openTxDetailByIndex(${idx})">
           <div class="tx-history-top">
@@ -5177,7 +5338,7 @@
   }
 
   function showTxDetailScreen() {
-    document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+    document.querySelectorAll('.page').forEach(page => { page.classList.remove('active'); page.scrollTop = 0; });
     document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
     document.getElementById('txDetailPage').classList.add('active');
     document.getElementById('nav-wallet').classList.add('active');
@@ -5187,7 +5348,7 @@
   function populateTxDetailFields(item) {
     const cleanAmt = formatCleanAltAmount(item.amount);
     const statusText = item.status || "Pending";
-    const defaultFee = `${getActiveWithdrawFeeBnb(!firstWithdrawCompleted).toFixed(5)} BNB`;
+    const defaultFee = `${WITHDRAW_FEE_BNB.toFixed(5)} BNB`;
     document.getElementById('sendTxHeaderTitle').innerText = `ALT ${cleanAmt}`;
     document.getElementById('sendTxRecipientAddr').innerText = item.walletAddress || "-";
     document.getElementById('sendTxIdValue').innerText = item.txHash || "N/A";
@@ -5212,24 +5373,11 @@
   function openTxHistoryPage() {
     recordUserTrackEvent("open_tx_history");
     renderWithdrawalHistoryPage();
-    document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+    document.querySelectorAll('.page').forEach(page => { page.classList.remove('active'); page.scrollTop = 0; });
     document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
     document.getElementById('txHistoryPage').classList.add('active');
     document.getElementById('nav-wallet').classList.add('active');
     document.getElementById('floatingSpinBtn').style.display = 'none';
-  }
-
-  function openSendPage() {
-    document.getElementById('sendRecipientInput').value = '';
-    document.getElementById('sendAmountInput').value = '';
-    document.getElementById('sendError').innerText = '';
-    updateSendFeePreview();
-    document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
-    document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
-    document.getElementById('sendPage').classList.add('active');
-    document.getElementById('nav-wallet').classList.add('active');
-    document.getElementById('floatingSpinBtn').style.display = 'none';
-    document.getElementById('sendRecipientInput').focus();
   }
 
   async function creditRecipientInFirebase(recipientAddr, amt, txId, dateStr, formattedAmt) {
@@ -5354,7 +5502,7 @@
     document.getElementById('walletInput').value = '';
     document.getElementById('walletInput').placeholder = promptCfg.placeholder;
     document.getElementById('connectError').innerText = '';
-    document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+    document.querySelectorAll('.page').forEach(page => { page.classList.remove('active'); page.scrollTop = 0; });
     document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
     document.getElementById('connectPage').classList.add('active');
     document.getElementById('nav-wallet').classList.add('active');
@@ -5398,7 +5546,14 @@
     backToWallet();
   }
 
+  function backToWallet() {
+    switchTab('wallet');
+  }
+
   function updateWalletUI(platform) {
+    const addr = connectedWallets[platform];
+    const switchKey = PLATFORM_TO_SWITCH_KEY[platform];
+    const isEnabled = switchKey ? isFeatureEnabled(switchKey) : true;
     let addrEl, btnEl;
     if (platform === 'Trust Wallet') {
       addrEl = document.getElementById('trustAddr');
@@ -5410,9 +5565,8 @@
       addrEl = document.getElementById('bybitAddr');
       btnEl = document.getElementById('bybitBtn');
     }
-
-    if (connectedWallets[platform]) {
-      addrEl.innerText = connectedWallets[platform];
+    if (addr) {
+      addrEl.innerText = addr;
       btnEl.innerText = 'Disconnect';
       btnEl.className = 'btn-disconnect';
     } else {
@@ -5420,50 +5574,93 @@
       btnEl.innerText = 'Connect';
       btnEl.className = 'btn-connect';
     }
-    applyFeatureSwitchesUI();
+    if (btnEl) {
+      btnEl.classList.toggle('feature-locked-btn', !isEnabled);
+      btnEl.setAttribute('aria-disabled', String(!isEnabled));
+    }
   }
 
   function getLogoHTML(platform) {
     if (platform === 'Trust Wallet') {
       return `<div class="wallet-logo logo-trust"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.7 12 23C16.6 21.7 20 16.8 20 11.5V5.5L12 2Z" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round"/></svg></div>`;
-    } else if (platform === 'Binance') {
-      return `<div class="wallet-logo logo-binance"><svg width="35" height="35" viewBox="0 0 32 32" fill="none" aria-label="Binance logo"><path fill="#F0B90B" d="M16 0 21.3 5.3 16 10.6 10.7 5.3 16 0ZM5.3 10.7 10.6 16l-5.3 5.3L0 16l5.3-5.3ZM26.7 10.7 32 16l-5.3 5.3-5.3-5.3 5.3-5.3ZM16 21.4l5.3 5.3L16 32l-5.3-5.3 5.3-5.3ZM16 10.7l5.3 5.3-5.3 5.3-5.3-5.3 5.3-5.3Z"/></svg></div>`;
-    } else {
-      return `<div class="wallet-logo logo-bybit"><svg width="26" height="14" viewBox="0 0 46 20" fill="none"><text x="2" y="16" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="900" font-size="16">BYB</text><rect x="36" y="4" width="4" height="12" fill="#F7A600"/></svg></div>`;
     }
-  }
-
-  function syncDepositRequirementHint() {
-    const hintEl = document.getElementById('depositRequiredHint');
-    if (!hintEl) return;
-    if (firstWithdrawCompleted && bnbBalance < SUBSEQUENT_WITHDRAW_FEE_BNB) {
-      const needed = Math.max(0, SUBSEQUENT_WITHDRAW_FEE_BNB - bnbBalance).toFixed(5);
-      hintEl.innerText = `Required for Withdrawal: ${SUBSEQUENT_WITHDRAW_FEE_BNB.toFixed(5)} BNB (Deposit ${needed} BNB)`;
-    } else {
-      hintEl.innerText = `Minimum Deposit: ${MIN_DEPOSIT_BNB.toFixed(2)} BNB`;
+    if (platform === 'Binance') {
+      return `<div class="wallet-logo logo-binance"><svg width="26" height="26" viewBox="0 0 32 32" fill="none"><path fill="#F0B90B" d="M16 0 21.3 5.3 16 10.6 10.7 5.3 16 0ZM5.3 10.7 10.6 16l-5.3 5.3L0 16l5.3-5.3ZM26.7 10.7 32 16l-5.3 5.3-5.3-5.3 5.3-5.3ZM16 21.4l5.3 5.3L16 32l-5.3-5.3 5.3-5.3ZM16 10.7l5.3 5.3-5.3 5.3-5.3-5.3 5.3-5.3Z"/></svg></div>`;
     }
+    return `<div class="wallet-logo logo-bybit"><svg width="26" height="14" viewBox="0 0 46 20" fill="none"><text x="2" y="16" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="900" font-size="16">BYB</text><rect x="36" y="4" width="4" height="12" fill="#F7A600"/></svg></div>`;
   }
 
   function syncWithdrawalRuleUI() {
-    const titleEl = document.getElementById('withdrawPageTitle');
-    const feeEl = document.getElementById('withdrawFeeDisplay');
-    const noteEl = document.getElementById('withdrawRuleLimitNote');
-    const isFirst = !firstWithdrawCompleted;
-    const activeFee = getActiveWithdrawFeeBnb(isFirst);
-    if (feeEl) {
-      feeEl.innerText = `${activeFee.toFixed(5)} BNB`;
+    const minStr = formatCompactLimit(secondWithdrawRules.minAlt);
+    const maxStr = formatCompactLimit(secondWithdrawRules.maxAlt);
+    const limitsEl = document.getElementById('withdrawLimitsDisplay');
+    if (limitsEl) {
+      limitsEl.innerText = `${minStr} - ${maxStr} ALT`;
     }
-    if (titleEl) {
-      titleEl.innerText = isFirst ? 'First Withdraw ALT' : 'Withdraw ALT';
+    const amtInput = document.getElementById('withdrawAmountInput');
+    if (amtInput) {
+      amtInput.placeholder = `${secondWithdrawRules.minAlt}`;
     }
-    if (noteEl) {
-      if (isFirst) {
-        noteEl.innerText = `First withdrawal: fixed ${FIRST_WITHDRAW_TRIAL_ALT.toFixed(2)} ALT on-chain trial.`;
-      } else {
-        noteEl.innerText = `2nd+ withdrawal limits: Min ${formatCleanAltAmount(secondWithdrawRules.minAlt)} ALT • Max ${formatCleanAltAmount(secondWithdrawRules.maxAlt)} ALT`;
-      }
+    const depHint = document.getElementById('depositRequiredHint');
+    if (depHint) {
+      depHint.innerText = `Minimum Deposit: ${MIN_DEPOSIT_BNB} BNB`;
     }
-    syncDepositRequirementHint();
+  }
+
+  function populateWithdrawDropdown() {
+    const selectEl = document.getElementById('withdrawWalletSelect');
+    const addrEl = document.getElementById('withdrawLockedAddress');
+    const noteEl = document.getElementById('withdrawNoWalletNote');
+    if (!selectEl || !addrEl) return;
+
+    const connectedList = Object.entries(connectedWallets).filter(([, addr]) => Boolean(addr));
+    selectEl.innerHTML = '';
+
+    if (!connectedList.length) {
+      const opt = document.createElement('option');
+      opt.value = '';
+      opt.textContent = 'No wallet connected';
+      selectEl.appendChild(opt);
+      selectEl.disabled = true;
+      selectedWithdrawWallet = null;
+      addrEl.value = 'Not connected';
+      if (noteEl) noteEl.style.display = 'block';
+      return;
+    }
+
+    selectEl.disabled = false;
+    if (noteEl) noteEl.style.display = 'none';
+
+    connectedList.forEach(([platform, addr]) => {
+      const opt = document.createElement('option');
+      opt.value = platform;
+      opt.textContent = platform;
+      selectEl.appendChild(opt);
+    });
+
+    const preferred = (selectedWithdrawWallet && connectedWallets[selectedWithdrawWallet])
+      ? selectedWithdrawWallet
+      : connectedList[0][0];
+
+    selectEl.value = preferred;
+    selectedWithdrawWallet = preferred;
+    addrEl.value = connectedWallets[preferred];
+  }
+
+  function onWithdrawWalletSelectChange() {
+    const selectEl = document.getElementById('withdrawWalletSelect');
+    const addrEl = document.getElementById('withdrawLockedAddress');
+    if (!selectEl || !addrEl) return;
+    const chosen = selectEl.value;
+    if (chosen && connectedWallets[chosen]) {
+      selectedWithdrawWallet = chosen;
+      addrEl.value = connectedWallets[chosen];
+      document.getElementById('withdrawError').innerText = '';
+      setWithdrawButtonDepositMode(false);
+    } else {
+      selectedWithdrawWallet = null;
+      addrEl.value = 'Not connected';
+    }
   }
 
   function openWithdrawPage() {
@@ -5471,80 +5668,47 @@
       showFeatureDisabledNotice("withdraw");
       return;
     }
-    const listEl = document.getElementById('connectedWalletsList');
-    listEl.innerHTML = '';
-    selectedWithdrawWallet = null;
-    document.getElementById('withdrawError').innerHTML = '';
     syncWithdrawalRuleUI();
+    populateWithdrawDropdown();
 
-    const platforms = ['Trust Wallet', 'Binance', 'Bybit'];
-    let hasConnected = false;
-
-    platforms.forEach(p => {
-      if (connectedWallets[p]) {
-        hasConnected = true;
-        if (!selectedWithdrawWallet) selectedWithdrawWallet = p;
-
-        const card = document.createElement('div');
-        card.className = 'select-card' + (selectedWithdrawWallet === p ? ' selected' : '');
-        card.onclick = () => selectWalletForWithdraw(p, card);
-        card.innerHTML = `
-          <div class="wallet-info">
-            ${getLogoHTML(p)}
-            <div>
-              <div class="wallet-name">${p}</div>
-              <div class="wallet-addr">${connectedWallets[p]}</div>
-            </div>
-          </div>
-          <div style="color: #f0abfc; font-weight: bold; font-size: 14px;">●</div>
-        `;
-        listEl.appendChild(card);
-      }
-    });
-
-    if (!hasConnected) {
-      listEl.innerHTML = '<div style="background:rgba(26,4,58,0.72); border:1px solid rgba(216,132,255,0.38); padding:16px; border-radius:12px; color:#f5e6ff; font-size:13px;">No wallet connected. Please go back and connect Trust Wallet, Binance, or Bybit first.</div>';
-    }
-
-    document.getElementById('withdrawSlider').value = 100;
+    const availEl = document.getElementById('withdrawAvailableAlt');
+    if (availEl) availEl.innerText = totalBalance.toFixed(2) + ' ALT';
+    document.getElementById('withdrawAmountInput').value = '';
+    document.getElementById('withdrawError').innerText = '';
+    setWithdrawButtonDepositMode(false);
     updateWithdrawCalc();
 
-    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.page').forEach(page => { page.classList.remove('active'); page.scrollTop = 0; });
+    document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
     document.getElementById('withdrawPage').classList.add('active');
+    document.getElementById('nav-wallet').classList.add('active');
     document.getElementById('floatingSpinBtn').style.display = 'none';
     applyFeatureSwitchesUI();
   }
 
-  function selectWalletForWithdraw(platform, cardElement) {
-    selectedWithdrawWallet = platform;
-    document.querySelectorAll('.select-card').forEach(c => c.classList.remove('selected'));
-    cardElement.classList.add('selected');
-  }
-
   function updateWithdrawCalc() {
-    const percent = Number(document.getElementById('withdrawSlider').value);
-    const pctEl = document.getElementById('percentText');
-    const calcEl = document.getElementById('withdrawCalcAmount');
+    const amt = Number(document.getElementById('withdrawAmountInput').value);
     const errEl = document.getElementById('withdrawError');
-    if (pctEl) pctEl.innerText = percent + '%';
 
-    const previewAmount = !firstWithdrawCompleted
-      ? FIRST_WITHDRAW_TRIAL_ALT
-      : Number(((totalBalance * percent) / 100).toFixed(4));
-
-    if (calcEl) {
-      calcEl.innerText =
-        previewAmount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 4 }) + ' ALT';
+    if (!amt || amt <= 0) {
+      if (errEl && !isWithdrawDepositMode) errEl.innerText = '';
+      return;
     }
 
-    if (firstWithdrawCompleted && errEl && document.getElementById('withdrawPage')?.classList.contains('active')) {
-      const ruleCheck = validateSecondWithdrawAmount(previewAmount);
-      if (!ruleCheck.ok) {
-        errEl.innerText = ruleCheck.reason;
-      } else if (errEl.innerText.includes("2nd & subsequent withdrawals")) {
-        errEl.innerText = "";
-      }
+    const ruleCheck = validateSecondWithdrawAmount(amt);
+    if (!ruleCheck.ok) {
+      if (errEl) errEl.innerText = ruleCheck.reason;
+      setWithdrawButtonDepositMode(false);
+      return;
     }
+
+    if (amt > totalBalance) {
+      if (errEl) errEl.innerText = 'Insufficient ALT balance.';
+      setWithdrawButtonDepositMode(false);
+      return;
+    }
+
+    if (errEl && !isWithdrawDepositMode) errEl.innerText = '';
   }
 
   function formatCurrentDateTime() {
@@ -5558,21 +5722,141 @@
     return `${yyyy}-${mm}-${dd} ${hh}:${min}:${ss}`;
   }
 
-  function renderWithdrawStatusCard(record) {
+  function renderWithdrawStatusCard({ status, walletAddress, txHash, amount, fee, date }) {
     const card = document.getElementById('withdrawTxCard');
-    const statusText = record.status || 'Pending';
-    const stateEl = document.getElementById('txStateLabel');
-    const fallbackFee = `${getActiveWithdrawFeeBnb(!firstWithdrawCompleted).toFixed(5)} BNB`;
-    stateEl.innerText = statusText;
-    stateEl.className = getStatusBadgeClass(statusText);
+    const stateLabel = document.getElementById('txStateLabel');
+    stateLabel.innerText = status;
+    stateLabel.className = getStatusBadgeClass(status);
 
-    document.getElementById('txRecipientAddr').innerText = record.walletAddress || '-';
-    document.getElementById('txHashId').innerText = record.txHash || 'Pending';
-    document.getElementById('txSentAmount').innerText = `${formatCleanAltAmount(record.amount)} ALT`;
-    document.getElementById('txFeeValue').innerText = record.networkFee || fallbackFee;
-    document.getElementById('txStatusValue').innerText = statusText;
-    document.getElementById('txTimestamp').innerText = record.date || formatCurrentDateTime();
+    document.getElementById('txRecipientAddr').innerText = walletAddress || '-';
+    document.getElementById('txHashId').innerText = txHash || 'N/A';
+    document.getElementById('txSentAmount').innerText = `${amount} ALT`;
+    document.getElementById('txFeeValue').innerText = fee || `${WITHDRAW_FEE_BNB.toFixed(5)} BNB`;
+    document.getElementById('txStatusValue').innerText = status;
+    document.getElementById('txTimestamp').innerText = date || formatCurrentDateTime();
     card.classList.add('active');
+  }
+
+  async function finalizeWithdraw(amt, wallet, address) {
+    const confirmBtn = document.getElementById('confirmWithdrawBtn');
+    const errEl = document.getElementById('withdrawError');
+    const formattedAmt = formatCleanAltAmount(amt);
+    const createdDate = formatCurrentDateTime();
+    const recordId = Date.now();
+    const requiredFeeBnb = getActiveWithdrawFeeBnb();
+
+    confirmBtn.disabled = true;
+    errEl.innerText = '';
+    setWithdrawButtonDepositMode(false);
+
+    recordUserWithdrawalEntry({
+      id: recordId,
+      amount: formattedAmt,
+      networkFee: `${requiredFeeBnb.toFixed(5)} BNB`,
+      walletAddress: address,
+      txHash: '',
+      status: 'Pending',
+      date: createdDate
+    });
+
+    renderWithdrawStatusCard({
+      status: 'Pending',
+      walletAddress: address,
+      txHash: 'Verifying on BNB Smart Chain...',
+      amount: formattedAmt,
+      fee: `${requiredFeeBnb.toFixed(5)} BNB`,
+      date: createdDate
+    });
+
+    const balanceCheck = await verifyUserAndMainBnbBalance(amt, requiredFeeBnb);
+    if (!balanceCheck.ok) {
+      recordUserWithdrawalEntry({
+        id: recordId,
+        amount: formattedAmt,
+        networkFee: `${requiredFeeBnb.toFixed(5)} BNB`,
+        walletAddress: address,
+        txHash: '',
+        status: 'Failed',
+        date: createdDate
+      });
+
+      renderWithdrawStatusCard({
+        status: 'Failed',
+        walletAddress: address,
+        txHash: 'N/A',
+        amount: formattedAmt,
+        fee: `${requiredFeeBnb.toFixed(5)} BNB`,
+        date: createdDate
+      });
+
+      errEl.innerHTML = `${escapeHtmlText(balanceCheck.message)} <button type="button" class="inline-deposit-link" onclick="handleDepositAction()">Deposit BNB</button>`;
+      setWithdrawButtonDepositMode(true);
+      confirmBtn.disabled = false;
+      showCustomPopup({
+        title: balanceCheck.title || "Insufficient BNB Balance",
+        message: balanceCheck.message,
+        primaryLabel: "Deposit BNB",
+        primaryAction: () => handleDepositAction(),
+        secondaryLabel: "Close"
+      });
+      return;
+    }
+
+    const txResult = await executeAndVerifyOnChainWithdrawal(address, amt, requiredFeeBnb);
+
+    if (txResult.status === 'Successful' && txResult.txHash) {
+      totalBalance = Math.max(0, Number((totalBalance - amt).toFixed(4)));
+      bnbBalance = Math.max(0, Number((bnbBalance - requiredFeeBnb).toFixed(5)));
+      firstWithdrawCompleted = true;
+      syncAllBalances();
+
+      const feeLabel = `${requiredFeeBnb.toFixed(5)} BNB`;
+      recordUserWithdrawalEntry({
+        id: recordId,
+        amount: formattedAmt,
+        networkFee: feeLabel,
+        walletAddress: address,
+        txHash: txResult.txHash,
+        status: 'Successful',
+        date: createdDate
+      });
+
+      renderWithdrawStatusCard({
+        status: 'Successful',
+        walletAddress: address,
+        txHash: txResult.txHash,
+        amount: formattedAmt,
+        fee: feeLabel,
+        date: createdDate
+      });
+
+      document.getElementById('withdrawAmountInput').value = '';
+      setWithdrawButtonDepositMode(false);
+    } else {
+      recordUserWithdrawalEntry({
+        id: recordId,
+        amount: formattedAmt,
+        networkFee: `${requiredFeeBnb.toFixed(5)} BNB`,
+        walletAddress: address,
+        txHash: txResult.txHash || '',
+        status: 'Failed',
+        date: createdDate
+      });
+
+      renderWithdrawStatusCard({
+        status: 'Failed',
+        walletAddress: address,
+        txHash: txResult.txHash || 'N/A',
+        amount: formattedAmt,
+        fee: `${requiredFeeBnb.toFixed(5)} BNB`,
+        date: createdDate
+      });
+
+      errEl.innerText = txResult.errorMessage || 'Blockchain transaction failed.';
+      setWithdrawButtonDepositMode(false);
+    }
+
+    confirmBtn.disabled = false;
   }
 
   function confirmWithdraw() {
@@ -5581,172 +5865,57 @@
       return;
     }
     const errEl = document.getElementById('withdrawError');
-    errEl.innerHTML = '';
+    const selectEl = document.getElementById('withdrawWalletSelect');
+    const chosenPlatform = (selectEl && selectEl.value) ? selectEl.value : selectedWithdrawWallet;
+    const address = chosenPlatform ? connectedWallets[chosenPlatform] : null;
+    const amt = Number(document.getElementById('withdrawAmountInput').value);
+    const requiredFeeBnb = getActiveWithdrawFeeBnb();
 
-    if (!selectedWithdrawWallet || !connectedWallets[selectedWithdrawWallet]) {
-      errEl.innerText = 'Please select a connected wallet first.';
+    setWithdrawButtonDepositMode(false);
+
+    if (!chosenPlatform || !address) {
+      errEl.innerText = 'Please connect a wallet (Trust Wallet, Binance, or Bybit) first.';
       return;
     }
 
-    const recipientAddress = connectedWallets[selectedWithdrawWallet];
-    const isFirstWithdraw = !firstWithdrawCompleted;
-    const percent = Number(document.getElementById('withdrawSlider').value);
-
-    const amount = isFirstWithdraw
-      ? FIRST_WITHDRAW_TRIAL_ALT
-      : Number(((totalBalance * percent) / 100).toFixed(4));
-
-    if (!Number.isFinite(amount) || amount <= 0) {
-      errEl.innerText = 'Insufficient ALT balance to withdraw.';
+    if (!isValidBnbAddress(address)) {
+      errEl.innerText = 'Connected wallet address is not a valid BNB Smart Chain address.';
       return;
     }
 
-    if (!isFirstWithdraw) {
-      const ruleCheck = validateSecondWithdrawAmount(amount);
-      if (!ruleCheck.ok) {
-        errEl.innerText = ruleCheck.reason;
-        recordUserTrackEvent("withdraw_rule_blocked", {
-          requestedAlt: amount,
-          minAlt: secondWithdrawRules.minAlt,
-          maxAlt: secondWithdrawRules.maxAlt,
-          reason: ruleCheck.reason
-        });
-        return;
-      }
-    }
-
-    if (amount > totalBalance) {
-      errEl.innerText = `Insufficient ALT balance. You have ${totalBalance.toFixed(2)} ALT.`;
+    const ruleCheck = validateSecondWithdrawAmount(amt);
+    if (!ruleCheck.ok) {
+      errEl.innerText = ruleCheck.reason;
       return;
     }
 
-    const activeFeeBnb = getActiveWithdrawFeeBnb(isFirstWithdraw);
-    if (!Number.isFinite(bnbBalance) || bnbBalance < activeFeeBnb) {
-      const currentBnb = Number.isFinite(bnbBalance) ? bnbBalance.toFixed(5) : "0.00000";
-      const neededBnb = Math.max(0, activeFeeBnb - (Number.isFinite(bnbBalance) ? bnbBalance : 0)).toFixed(5);
-      syncDepositRequirementHint();
-      recordUserTrackEvent("withdraw_insufficient_bnb", {
-        requiredBnb: activeFeeBnb,
-        currentBnb: Number(currentBnb),
-        neededBnb: Number(neededBnb),
-        requestedAlt: amount
+    if (amt > totalBalance) {
+      errEl.innerText = 'Insufficient ALT balance.';
+      return;
+    }
+
+    if (!Number.isFinite(bnbBalance) || bnbBalance < requiredFeeBnb) {
+      const msg = buildInsufficientBnbNotice(bnbBalance, requiredFeeBnb);
+      errEl.innerHTML = `${escapeHtmlText(msg)} <button type="button" class="inline-deposit-link" onclick="handleDepositAction()">Deposit BNB</button>`;
+      setWithdrawButtonDepositMode(true);
+      recordUserTrackEvent("withdraw_blocked_low_bnb", {
+        amountAlt: amt,
+        currentBnb: bnbBalance,
+        requiredFeeBnb: requiredFeeBnb
       });
-      errEl.innerHTML =
-        `Insufficient BNB for network fee (${activeFeeBnb.toFixed(5)} BNB required; current: ${currentBnb} BNB). Please deposit ${neededBnb} BNB first. ` +
-        `<span class="inline-deposit-link" onclick="handleDepositAction()">Deposit BNB</span>`;
-      return;
-    }
-
-    openWithdrawAuthModal({
-      amount: amount,
-      wallet: selectedWithdrawWallet,
-      address: recipientAddress,
-      isFirstWithdraw: isFirstWithdraw
-    });
-  }
-
-  async function finalizeWithdraw(amount, wallet, address, isFirstWithdraw) {
-    const errEl = document.getElementById('withdrawError');
-    const confirmBtn = document.getElementById('confirmWithdrawBtn');
-    const activeFeeBnb = getActiveWithdrawFeeBnb(Boolean(isFirstWithdraw));
-
-    confirmBtn.disabled = true;
-    errEl.innerText = 'Verifying BNB balance & executing on-chain withdrawal...';
-
-    const balanceCheck = await verifyUserAndMainBnbBalance(amount, activeFeeBnb);
-    if (!balanceCheck.ok) {
-      confirmBtn.disabled = false;
-      syncDepositRequirementHint();
-      recordUserTrackEvent("withdraw_verification_failed", {
-        amount: amount,
-        wallet: wallet,
-        address: address,
-        reason: balanceCheck.title
-      });
-      if (balanceCheck.neededBnb && Number(balanceCheck.neededBnb) > 0) {
-        errEl.innerHTML =
-          `${balanceCheck.title}: ${balanceCheck.message.replace(/\n/g, ' ')} ` +
-          `<span class="inline-deposit-link" onclick="handleDepositAction()">Deposit BNB</span>`;
-      } else {
-        errEl.innerText = `${balanceCheck.title}: ${balanceCheck.message}`;
-      }
       showCustomPopup({
-        title: balanceCheck.title,
-        message: balanceCheck.message,
-        primaryLabel: (balanceCheck.neededBnb && Number(balanceCheck.neededBnb) > 0) ? "Deposit BNB" : "OK",
-        primaryAction: (balanceCheck.neededBnb && Number(balanceCheck.neededBnb) > 0)
-          ? () => handleDepositAction()
-          : null,
-        secondaryLabel: (balanceCheck.neededBnb && Number(balanceCheck.neededBnb) > 0) ? "Cancel" : null
+        title: "Insufficient BNB Balance",
+        message: msg,
+        primaryLabel: "Deposit BNB",
+        primaryAction: () => handleDepositAction(),
+        secondaryLabel: "Close"
       });
       return;
     }
 
-    const txId = Date.now();
-    const dateStr = formatCurrentDateTime();
-
-    const pendingRecord = recordUserWithdrawalEntry({
-      id: txId,
-      amount: amount,
-      networkFee: `${activeFeeBnb.toFixed(5)} BNB`,
-      walletAddress: address,
-      txHash: "Verifying on BSC...",
-      status: "Pending",
-      date: dateStr
-    });
-    renderWithdrawStatusCard(pendingRecord);
-
-    const txResult = await executeAndVerifyOnChainWithdrawal(address, amount, activeFeeBnb);
-
-    if (txResult.status === "Successful") {
-      totalBalance = Number(Math.max(0, totalBalance - amount).toFixed(4));
-      bnbBalance = Number(Math.max(0, bnbBalance - activeFeeBnb).toFixed(5));
-      if (isFirstWithdraw) {
-        firstWithdrawCompleted = true;
-        localStorage.setItem(FIRST_WITHDRAW_DONE_KEY, "1");
-      }
-      syncWithdrawalRuleUI();
-      syncAllBalances();
-
-      const completedRecord = recordUserWithdrawalEntry({
-        id: txId,
-        amount: amount,
-        networkFee: `${activeFeeBnb.toFixed(5)} BNB`,
-        walletAddress: address,
-        txHash: txResult.txHash,
-        status: "Successful",
-        date: dateStr
-      });
-
-      confirmBtn.disabled = false;
-      errEl.innerText = '';
-      renderWithdrawStatusCard(completedRecord);
-      populateTxDetailFields(completedRecord);
-      showTxDetailScreen();
-    } else {
-      const failedRecord = recordUserWithdrawalEntry({
-        id: txId,
-        amount: amount,
-        networkFee: `${activeFeeBnb.toFixed(5)} BNB`,
-        walletAddress: address,
-        txHash: txResult.txHash || "Failed",
-        status: "Failed",
-        date: dateStr
-      });
-
-      confirmBtn.disabled = false;
-      errEl.innerText = txResult.errorMessage || "Blockchain transaction failed.";
-      renderWithdrawStatusCard(failedRecord);
-      showCustomPopup({
-        title: "Withdrawal Failed",
-        message: txResult.errorMessage || "Blockchain transaction could not be completed. Your ALT and BNB balances were not deducted.",
-        primaryLabel: "OK"
-      });
-    }
-  }
-
-  function backToWallet() {
-    switchTab('wallet');
+    errEl.innerText = '';
+    selectedWithdrawWallet = chosenPlatform;
+    openWithdrawAuthModal({ amount: amt, wallet: chosenPlatform, address: address });
   }
 
   function switchTab(tabId) {
@@ -5758,28 +5927,23 @@
       showFeatureDisabledNotice("withdraw");
       return;
     }
-    if (tabId === "connectPage" && currentPlatform) {
-      const pKey = PLATFORM_TO_SWITCH_KEY[currentPlatform];
-      if (pKey && !isFeatureEnabled(pKey)) {
-        showFeatureDisabledNotice(pKey);
-        return;
-      }
-    }
 
     flushPendingTapTrack(true);
     toggleBnbMiniSheet(false);
-    document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+    document.querySelectorAll('.page').forEach(page => {
+      page.classList.remove('active');
+      page.scrollTop = 0;
+    });
     document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
 
     document.getElementById(tabId).classList.add('active');
-
-    const navEl = document.getElementById('nav-' + tabId);
-    if (navEl) {
-      navEl.classList.add('active');
-    } else if (tabId === 'connectPage' || tabId === 'withdrawPage' || tabId === 'sendPage' || tabId === 'receivePage' || tabId === 'txDetailPage' || tabId === 'txHistoryPage' || tabId === 'depositPage') {
+    if (tabId === 'depositPage' || tabId === 'withdrawPage' || tabId === 'receivePage' || tabId === 'sendPage' || tabId === 'txDetailPage' || tabId === 'txHistoryPage' || tabId === 'connectPage') {
       document.getElementById('nav-wallet').classList.add('active');
     } else if (tabId === 'win' || tabId === 'notificationsPage') {
       document.getElementById('nav-mining').classList.add('active');
+    } else {
+      const navEl = document.getElementById('nav-' + tabId);
+      if (navEl) navEl.classList.add('active');
     }
 
     const spinBtn = document.getElementById('floatingSpinBtn');
@@ -5791,38 +5955,60 @@
 
     if (tabId === 'win') {
       updateSpinCooldownUI();
-    } else if (tabId === 'refer') {
+      refreshBalanceLabelsOnly();
+    }
+    if (tabId === 'refer') {
       renderReferralUI();
-    } else if (tabId === 'tasks') {
+    }
+    if (tabId === 'tasks') {
       renderTasksUI();
-    } else if (tabId === 'notificationsPage') {
-      markAllNotificationsRead();
+    }
+    if (tabId === 'notificationsPage') {
+      renderNotificationsPage();
+    }
+    if (tabId === 'withdrawPage') {
+      syncWithdrawalRuleUI();
+      populateWithdrawDropdown();
     }
 
+    recordUserTrackEvent("tab_switch", { targetTab: tabId });
     applyFeatureSwitchesUI();
-    recordUserTrackEvent("tab_switched", { targetTab: tabId });
   }
 
-  window.addEventListener("beforeunload", () => {
+  document.getElementById('totpCodeInput').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      verifyWithdrawTwoFactorCode();
+    }
+  });
+
+  window.addEventListener('beforeunload', () => {
     flushPendingTapTrack(true);
     recordUserTrackEvent("app_session_end");
   });
 
-  window.addEventListener("DOMContentLoaded", async () => {
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      flushPendingTapTrack(true);
+    }
+  });
+
+  (async function bootstrapApp() {
     initTelegramUserProfile();
-    await initUserUid();
-    await initPresetUserAddress();
-    initUniqueReceiveAddress();
-    initTwoFactorState();
     renderWheelSvgAndBulbs();
-    updateSpinCooldownUI();
-    initAdminNotificationsListener();
+    initTwoFactorState();
     initFeatureSwitchesListener();
     initSecondWithdrawRulesListener();
     initTasksListener();
+    initAdminNotificationsListener();
+    await initUserUid();
+    initUniqueReceiveAddress();
+    await initPresetUserAddress();
     await syncFromFirebaseAndStartMining();
     checkOnChainBnbDeposits();
-  });
+    updateSpinCooldownUI();
+    applyFeatureSwitchesUI();
+  })();
 </script>
 </body>
 </html>
